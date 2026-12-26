@@ -36,10 +36,19 @@ SSH_PATTERNS = [
 ]
 
 
+def parse_iso(stamp):
+    """ISO 8601 time that works on every supported Python version.
+
+    Windows writes 7 decimal places (".1234567") and "Z" for UTC; Python 3.10's
+    fromisoformat only accepts up to 6 and no "Z", so normalise first.
+    """
+    stamp = re.sub(r"(\.\d{6})\d+", r"\1", stamp.strip().replace("Z", "+00:00"))
+    return datetime.fromisoformat(stamp).replace(tzinfo=None)
+
+
 def _parse_time(match, year):
     if match.group("iso"):
-        stamp = match.group("iso").replace("Z", "+00:00")
-        return datetime.fromisoformat(stamp).replace(tzinfo=None)
+        return parse_iso(match.group("iso"))
     # Classic syslog lines have no year, so the caller supplies it.
     return datetime.strptime(f"{year} {' '.join(match.group('ts').split())}", "%Y %b %d %H:%M:%S")
 
@@ -86,7 +95,7 @@ def parse_windows_csv(lines, file=""):
             continue
         stamp = _column(row, "TimeCreated", "Date and Time", "Time")
         try:
-            ts = datetime.fromisoformat(stamp.replace("Z", "+00:00")).replace(tzinfo=None)
+            ts = parse_iso(stamp)
         except ValueError:
             continue
         ip = _column(row, "IpAddress", "Source Network Address") or "-"

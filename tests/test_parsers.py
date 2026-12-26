@@ -68,6 +68,12 @@ def test_mfa_portal_log_including_quoted_names():
     ]
 
 
+def test_iso_times_from_windows_and_utc():
+    from logdetect.parsers import parse_iso
+    assert parse_iso("2026-12-20T03:10:15.1234567+00:00") == datetime(2026, 12, 20, 3, 10, 15, 123456)
+    assert parse_iso("2026-12-20T03:10:15Z") == datetime(2026, 12, 20, 3, 10, 15)
+
+
 def test_format_detection():
     assert detect_format("x.csv", "") == "windows"
     assert detect_format("auth.log", MFA) == "mfa-portal"

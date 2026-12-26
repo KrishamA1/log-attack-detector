@@ -2,7 +2,7 @@
 
 **Reads login logs from Linux servers, Windows computers and web apps, and finds the attacks hiding in them: brute force, password spraying, botnets and, most importantly, attackers who actually got in.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-2e7d32) ![Tests](https://img.shields.io/badge/tests-26%20passing-2e7d32) ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-c62828)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-2e7d32) ![Tests](https://img.shields.io/badge/tests-27%20passing-2e7d32) ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-c62828)
 
 ![HTML report](docs/report-screenshot.png)
 
@@ -188,7 +188,7 @@ All IP addresses in the samples come from ranges **reserved for documentation** 
 pip install pytest
 python -m pytest -v
 ```
-The 26 tests check:
+The 27 tests check:
 - every log format, including edge cases: IPv6, ISO timestamps, year rollover, and usernames with quotes or fake newlines
 - that every rule triggers when it should and stays silent for normal behaviour, such as one typo followed by a successful login, or failures spread over days
 - that the whole tool finds every attack planted in the samples
