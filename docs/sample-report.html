@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Log Attack Detector report</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+color:#16212b;background:#f3f6f8;line-height:1.5}.wrap{max-width:1000px;margin:0 auto;padding:32px 20px}
+h1{margin:0 0 4px}h2{margin:32px 0 12px;font-size:1.2rem}.muted{color:#5a6875}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:16px}
+.card b{display:block;font-size:1.6rem}.finding{background:#fff;border:1px solid #dde3e8;
+border-left:6px solid var(--c);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.finding h3{margin:0 0 6px;font-size:1.05rem}.badge{display:inline-block;padding:1px 9px;border-radius:999px;
+color:#fff;background:var(--c);font-size:.75rem;font-weight:700;text-transform:uppercase;margin-right:8px}
+.critical{--c:#7b1fa2}.high{--c:#c62828}.medium{--c:#ef6c00}.low{--c:#0277bd}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dde3e8;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f4}th{background:#f8fafb;font-size:.85rem}
+details{margin-top:8px}summary{cursor:pointer;color:#0e5e54}pre{background:#0f1720;color:#d7e0e8;padding:12px;
+border-radius:8px;overflow-x:auto;font-size:.8rem}dl{display:grid;grid-template-columns:max-content 1fr;
+gap:2px 14px;margin:8px 0 0}dt{font-weight:600}dd{margin:0}a{color:#0e5e54}
+</style></head><body><div class='wrap'><h1>Log Attack Detector report</h1><p class='muted'>Generated 2026-12-26 16:23 · Files: samples\linux_auth.log, samples\mfa_portal_auth.log, samples\windows_security.csv</p><p class='muted'>Logs cover 2026-12-20 02:14 to 2026-12-20 22:47</p><div class='cards'><div class='card'>Login events<b>159</b></div><div class='card'>Failed logins<b>133</b></div><div class='card critical' style='border-top:4px solid var(--c)'>Critical findings<b>2</b></div><div class='card high' style='border-top:4px solid var(--c)'>High findings<b>3</b></div><div class='card medium' style='border-top:4px solid var(--c)'>Medium findings<b>1</b></div><div class='card low' style='border-top:4px solid var(--c)'>Low findings<b>2</b></div></div><h2>Findings</h2><div class='finding critical'><h3><span class='badge'>critical</span>1. Password for &#x27;j.smith&#x27; is probably known to an attacker</h3><p>5 wrong MFA codes for &#x27;j.smith&#x27; from 198.51.100.200 in under a minute. Reaching the code step means the password was correct.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/' rel='noopener noreferrer'>T1110 Brute Force (second factor)</a></dd><dt>When</dt><dd>2026-12-20 19:05:15 → 2026-12-20 19:05:53</dd><dt>Addresses</dt><dd>198.51.100.200</dd><dt>Accounts</dt><dd>j.smith</dd><dt>Recommended</dt><dd>Reset the password for &#x27;j.smith&#x27; now. MFA stopped this attack, but the password is no longer secret.</dd></dl><details><summary>Evidence (5 events)</summary><pre>2026-12-20 19:05:15,191 MFA_FAIL user=&#x27;j.smith&#x27; ip=198.51.100.200
+2026-12-20 19:05:23,666 MFA_FAIL user=&#x27;j.smith&#x27; ip=198.51.100.200
+2026-12-20 19:05:29,765 MFA_FAIL user=&#x27;j.smith&#x27; ip=198.51.100.200
+2026-12-20 19:05:43,939 MFA_FAIL user=&#x27;j.smith&#x27; ip=198.51.100.200
+2026-12-20 19:05:53,448 MFA_FAIL user=&#x27;j.smith&#x27; ip=198.51.100.200</pre></details></div><div class='finding critical'><h3><span class='badge'>critical</span>2. Possible account compromise: &#x27;deploy&#x27;</h3><p>&#x27;deploy&#x27; logged in successfully from 203.0.113.99 straight after 6 failed attempts in under a minute (from 203.0.113.99).</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1078/' rel='noopener noreferrer'>T1078 Valid Accounts</a></dd><dt>When</dt><dd>2026-12-20 22:47:06 → 2026-12-20 22:47:42</dd><dt>Addresses</dt><dd>203.0.113.99</dd><dt>Accounts</dt><dd>deploy</dd><dt>Recommended</dt><dd>Confirm with the owner of &#x27;deploy&#x27; that this login was really them. If not: reset the password, end their sessions and investigate what the account did.</dd></dl><details><summary>Evidence (7 events)</summary><pre>Dec 20 22:47:06 web01 sshd[49194]: Failed password for deploy from 203.0.113.99 port 41888 ssh2
+Dec 20 22:47:15 web01 sshd[58567]: Failed password for deploy from 203.0.113.99 port 54311 ssh2
+Dec 20 22:47:19 web01 sshd[46567]: Failed password for deploy from 203.0.113.99 port 49221 ssh2
+Dec 20 22:47:25 web01 sshd[48652]: Failed password for deploy from 203.0.113.99 port 49488 ssh2
+Dec 20 22:47:29 web01 sshd[51324]: Failed password for deploy from 203.0.113.99 port 49730 ssh2
+Dec 20 22:47:36 web01 sshd[39378]: Failed password for deploy from 203.0.113.99 port 50449 ssh2
+Dec 20 22:47:42 web01 sshd[36530]: Accepted password for deploy from 203.0.113.99 port 40664 ssh2</pre></details></div><div class='finding high'><h3><span class='badge'>high</span>3. Brute-force attack on account &#x27;root&#x27;</h3><p>60 failed logins for &#x27;root&#x27; from 203.0.113.45 in 5 minutes.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/001/' rel='noopener noreferrer'>T1110.001 Brute Force: Password Guessing</a></dd><dt>When</dt><dd>2026-12-20 02:14:06 → 2026-12-20 02:19:10</dd><dt>Addresses</dt><dd>203.0.113.45</dd><dt>Accounts</dt><dd>root</dd><dt>Recommended</dt><dd>Block 203.0.113.45 at the firewall, check &#x27;root&#x27; has a strong password and MFA, and consider rate limiting or fail2ban.</dd></dl><details><summary>Evidence (60 events, first 50 shown)</summary><pre>Dec 20 02:14:06 web01 sshd[31762]: Failed password for root from 203.0.113.45 port 62095 ssh2
+Dec 20 02:14:13 web01 sshd[37686]: Failed password for root from 203.0.113.45 port 48224 ssh2
+Dec 20 02:14:19 web01 sshd[21160]: Failed password for root from 203.0.113.45 port 61946 ssh2
+Dec 20 02:14:26 web01 sshd[33892]: Failed password for root from 203.0.113.45 port 61196 ssh2
+Dec 20 02:14:32 web01 sshd[29381]: Failed password for root from 203.0.113.45 port 53171 ssh2
+Dec 20 02:14:36 web01 sshd[55515]: Failed password for root from 203.0.113.45 port 49646 ssh2
+Dec 20 02:14:41 web01 sshd[3169]: Failed password for root from 203.0.113.45 port 40303 ssh2
+Dec 20 02:14:45 web01 sshd[58805]: Failed password for root from 203.0.113.45 port 61484 ssh2
+Dec 20 02:14:52 web01 sshd[53661]: Failed password for root from 203.0.113.45 port 55015 ssh2
+Dec 20 02:14:59 web01 sshd[24588]: Failed password for root from 203.0.113.45 port 56040 ssh2
+Dec 20 02:15:03 web01 sshd[46393]: Failed password for root from 203.0.113.45 port 48523 ssh2
+Dec 20 02:15:09 web01 sshd[34506]: Failed password for root from 203.0.113.45 port 55291 ssh2
+Dec 20 02:15:15 web01 sshd[37558]: Failed password for root from 203.0.113.45 port 54228 ssh2
+Dec 20 02:15:18 web01 sshd[21752]: Failed password for root from 203.0.113.45 port 49504 ssh2
+Dec 20 02:15:24 web01 sshd[29734]: Failed password for root from 203.0.113.45 port 43223 ssh2
+Dec 20 02:15:31 web01 sshd[30682]: Failed password for root from 203.0.113.45 port 48481 ssh2
+Dec 20 02:15:35 web01 sshd[56210]: Failed password for root from 203.0.113.45 port 53951 ssh2
+Dec 20 02:15:41 web01 sshd[43503]: Failed password for root from 203.0.113.45 port 42106 ssh2
+Dec 20 02:15:46 web01 sshd[25256]: Failed password for root from 203.0.113.45 port 56332 ssh2
+Dec 20 02:15:49 web01 sshd[49991]: Failed password for root from 203.0.113.45 port 46376 ssh2
+Dec 20 02:15:55 web01 sshd[30451]: Failed password for root from 203.0.113.45 port 44795 ssh2
+Dec 20 02:15:58 web01 sshd[1014]: Failed password for root from 203.0.113.45 port 43020 ssh2
+Dec 20 02:16:04 web01 sshd[36821]: Failed password for root from 203.0.113.45 port 59026 ssh2
+Dec 20 02:16:07 web01 sshd[53020]: Failed password for root from 203.0.113.45 port 59992 ssh2
+Dec 20 02:16:11 web01 sshd[8917]: Failed password for root from 203.0.113.45 port 48121 ssh2
+Dec 20 02:16:18 web01 sshd[50273]: Failed password for root from 203.0.113.45 port 41463 ssh2
+Dec 20 02:16:25 web01 sshd[44809]: Failed password for root from 203.0.113.45 port 48799 ssh2
+Dec 20 02:16:30 web01 sshd[1336]: Failed password for root from 203.0.113.45 port 45071 ssh2
+Dec 20 02:16:35 web01 sshd[39211]: Failed password for root from 203.0.113.45 port 61777 ssh2
+Dec 20 02:16:42 web01 sshd[46203]: Failed password for root from 203.0.113.45 port 56121 ssh2
+Dec 20 02:16:46 web01 sshd[15609]: Failed password for root from 203.0.113.45 port 57884 ssh2
+Dec 20 02:16:52 web01 sshd[9599]: Failed password for root from 203.0.113.45 port 59265 ssh2
+Dec 20 02:16:59 web01 sshd[34077]: Failed password for root from 203.0.113.45 port 62693 ssh2
+Dec 20 02:17:04 web01 sshd[28379]: Failed password for root from 203.0.113.45 port 42766 ssh2
+Dec 20 02:17:08 web01 sshd[52343]: Failed password for root from 203.0.113.45 port 44435 ssh2
+Dec 20 02:17:15 web01 sshd[34272]: Failed password for root from 203.0.113.45 port 50027 ssh2
+Dec 20 02:17:21 web01 sshd[53952]: Failed password for root from 203.0.113.45 port 52792 ssh2
+Dec 20 02:17:25 web01 sshd[53881]: Failed password for root from 203.0.113.45 port 57040 ssh2
+Dec 20 02:17:29 web01 sshd[1926]: Failed password for root from 203.0.113.45 port 52320 ssh2
+Dec 20 02:17:32 web01 sshd[59180]: Failed password for root from 203.0.113.45 port 52758 ssh2
+Dec 20 02:17:35 web01 sshd[55643]: Failed password for root from 203.0.113.45 port 41683 ssh2
+Dec 20 02:17:40 web01 sshd[24160]: Failed password for root from 203.0.113.45 port 61177 ssh2
+Dec 20 02:17:43 web01 sshd[34448]: Failed password for root from 203.0.113.45 port 40838 ssh2
+Dec 20 02:17:49 web01 sshd[45747]: Failed password for root from 203.0.113.45 port 50740 ssh2
+Dec 20 02:17:54 web01 sshd[22367]: Failed password for root from 203.0.113.45 port 54750 ssh2
+Dec 20 02:17:57 web01 sshd[63179]: Failed password for root from 203.0.113.45 port 56304 ssh2
+Dec 20 02:18:03 web01 sshd[41540]: Failed password for root from 203.0.113.45 port 58730 ssh2
+Dec 20 02:18:07 web01 sshd[39748]: Failed password for root from 203.0.113.45 port 45042 ssh2
+Dec 20 02:18:14 web01 sshd[29416]: Failed password for root from 203.0.113.45 port 46782 ssh2
+Dec 20 02:18:21 web01 sshd[31069]: Failed password for root from 203.0.113.45 port 51023 ssh2</pre></details></div><div class='finding high'><h3><span class='badge'>high</span>4. Password spraying from 203.0.113.120</h3><p>203.0.113.120 tried 12 different accounts (24 attempts) in 11 minutes: Administrator, alice, backup, bob, carol, dave, erin, helpdesk and 4 more.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/003/' rel='noopener noreferrer'>T1110.003 Brute Force: Password Spraying</a></dd><dt>When</dt><dd>2026-12-20 03:10:15 → 2026-12-20 03:21:15</dd><dt>Addresses</dt><dd>203.0.113.120</dd><dt>Accounts</dt><dd>Administrator, alice, backup, bob, carol, dave, erin, helpdesk, itadmin, reception, scanner, sqlsvc</dd><dt>Recommended</dt><dd>Block 203.0.113.120. Check whether any of these accounts logged in successfully afterwards, and make sure every account uses MFA.</dd></dl><details><summary>Evidence (24 events)</summary><pre>TimeCreated=2026-12-20T03:10:15,EventId=4625,TargetUserName=Administrator,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:10:43,EventId=4625,TargetUserName=Administrator,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:11:16,EventId=4625,TargetUserName=alice,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:11:35,EventId=4625,TargetUserName=alice,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:12:01,EventId=4625,TargetUserName=bob,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:12:29,EventId=4625,TargetUserName=bob,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:12:56,EventId=4625,TargetUserName=carol,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:13:23,EventId=4625,TargetUserName=carol,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:13:45,EventId=4625,TargetUserName=dave,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:14:24,EventId=4625,TargetUserName=dave,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:14:52,EventId=4625,TargetUserName=erin,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:15:28,EventId=4625,TargetUserName=erin,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:15:50,EventId=4625,TargetUserName=helpdesk,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:16:29,EventId=4625,TargetUserName=helpdesk,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:16:48,EventId=4625,TargetUserName=scanner,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:17:08,EventId=4625,TargetUserName=scanner,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:17:40,EventId=4625,TargetUserName=sqlsvc,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:17:55,EventId=4625,TargetUserName=sqlsvc,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:18:31,EventId=4625,TargetUserName=backup,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:19:08,EventId=4625,TargetUserName=backup,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:19:40,EventId=4625,TargetUserName=itadmin,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:20:16,EventId=4625,TargetUserName=itadmin,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:20:48,EventId=4625,TargetUserName=reception,IpAddress=203.0.113.120,LogonType=10
+TimeCreated=2026-12-20T03:21:15,EventId=4625,TargetUserName=reception,IpAddress=203.0.113.120,LogonType=10</pre></details></div><div class='finding high'><h3><span class='badge'>high</span>5. Password spraying from 203.0.113.77</h3><p>203.0.113.77 tried 18 different accounts (18 attempts) in 5 minutes: admin, alice, backup, bob, deploy, dev, ftp, git and 10 more.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/003/' rel='noopener noreferrer'>T1110.003 Brute Force: Password Spraying</a></dd><dt>When</dt><dd>2026-12-20 04:02:23 → 2026-12-20 04:07:30</dd><dt>Addresses</dt><dd>203.0.113.77</dd><dt>Accounts</dt><dd>admin, alice, backup, bob, deploy, dev, ftp, git, guest, jenkins, mysql, oracle, postgres, support, test …</dd><dt>Recommended</dt><dd>Block 203.0.113.77. Check whether any of these accounts logged in successfully afterwards, and make sure every account uses MFA.</dd></dl><details><summary>Evidence (18 events)</summary><pre>Dec 20 04:02:23 web01 sshd[26112]: Failed password for invalid user admin from 203.0.113.77 port 42577 ssh2
+Dec 20 04:02:42 web01 sshd[18265]: Failed password for invalid user test from 203.0.113.77 port 45724 ssh2
+Dec 20 04:03:06 web01 sshd[19852]: Failed password for invalid user oracle from 203.0.113.77 port 53622 ssh2
+Dec 20 04:03:30 web01 sshd[32591]: Failed password for invalid user postgres from 203.0.113.77 port 57017 ssh2
+Dec 20 04:03:54 web01 sshd[53213]: Failed password for invalid user ubuntu from 203.0.113.77 port 57193 ssh2
+Dec 20 04:04:12 web01 sshd[16160]: Failed password for invalid user git from 203.0.113.77 port 47023 ssh2
+Dec 20 04:04:22 web01 sshd[43315]: Failed password for invalid user jenkins from 203.0.113.77 port 54880 ssh2
+Dec 20 04:04:42 web01 sshd[36721]: Failed password for deploy from 203.0.113.77 port 53369 ssh2
+Dec 20 04:04:57 web01 sshd[24049]: Failed password for invalid user support from 203.0.113.77 port 45136 ssh2
+Dec 20 04:05:13 web01 sshd[19381]: Failed password for invalid user guest from 203.0.113.77 port 63462 ssh2
+Dec 20 04:05:29 web01 sshd[18570]: Failed password for invalid user ftp from 203.0.113.77 port 58442 ssh2
+Dec 20 04:05:43 web01 sshd[52219]: Failed password for backup from 203.0.113.77 port 43324 ssh2
+Dec 20 04:06:01 web01 sshd[63578]: Failed password for alice from 203.0.113.77 port 43159 ssh2
+Dec 20 04:06:24 web01 sshd[7949]: Failed password for bob from 203.0.113.77 port 45612 ssh2
+Dec 20 04:06:35 web01 sshd[53580]: Failed password for invalid user user from 203.0.113.77 port 63670 ssh2
+Dec 20 04:06:50 web01 sshd[34202]: Failed password for invalid user dev from 203.0.113.77 port 43483 ssh2
+Dec 20 04:07:10 web01 sshd[20073]: Failed password for invalid user www-data from 203.0.113.77 port 42094 ssh2
+Dec 20 04:07:30 web01 sshd[5120]: Failed password for invalid user mysql from 203.0.113.77 port 48392 ssh2</pre></details></div><div class='finding medium'><h3><span class='badge'>medium</span>6. Distributed attack on account &#x27;admin&#x27;</h3><p>15 different IP addresses failed to log in as &#x27;admin&#x27; (15 attempts) in 4 minutes.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/' rel='noopener noreferrer'>T1110 Brute Force</a></dd><dt>When</dt><dd>2026-12-20 06:30:05 → 2026-12-20 06:33:52</dd><dt>Addresses</dt><dd>192.0.2.105, 192.0.2.14, 192.0.2.21, 192.0.2.28, 192.0.2.35, 192.0.2.42, 192.0.2.49, 192.0.2.56, 192.0.2.63, 192.0.2.7, 192.0.2.70, 192.0.2.77, 192.0.2.84, 192.0.2.91, 192.0.2.98</dd><dt>Accounts</dt><dd>admin</dd><dt>Recommended</dt><dd>Blocking single IPs will not stop this. Protect &#x27;admin&#x27; with MFA, consider disabling password logins for it (keys or SSO only), and review the source networks.</dd></dl><details><summary>Evidence (15 events)</summary><pre>Dec 20 06:30:05 web01 sshd[57786]: Failed password for admin from 192.0.2.7 port 53488 ssh2
+Dec 20 06:30:34 web01 sshd[28166]: Failed password for admin from 192.0.2.14 port 48422 ssh2
+Dec 20 06:30:39 web01 sshd[7320]: Failed password for admin from 192.0.2.21 port 41877 ssh2
+Dec 20 06:30:51 web01 sshd[21310]: Failed password for admin from 192.0.2.28 port 40752 ssh2
+Dec 20 06:30:59 web01 sshd[45946]: Failed password for admin from 192.0.2.35 port 43075 ssh2
+Dec 20 06:31:21 web01 sshd[62348]: Failed password for admin from 192.0.2.42 port 58890 ssh2
+Dec 20 06:31:37 web01 sshd[52102]: Failed password for admin from 192.0.2.49 port 50321 ssh2
+Dec 20 06:31:56 web01 sshd[42007]: Failed password for admin from 192.0.2.56 port 59898 ssh2
+Dec 20 06:32:21 web01 sshd[41314]: Failed password for admin from 192.0.2.63 port 63403 ssh2
+Dec 20 06:32:27 web01 sshd[21713]: Failed password for admin from 192.0.2.70 port 53244 ssh2
+Dec 20 06:32:51 web01 sshd[39932]: Failed password for admin from 192.0.2.77 port 47065 ssh2
+Dec 20 06:33:10 web01 sshd[45297]: Failed password for admin from 192.0.2.84 port 53963 ssh2
+Dec 20 06:33:18 web01 sshd[25520]: Failed password for admin from 192.0.2.91 port 62494 ssh2
+Dec 20 06:33:39 web01 sshd[64850]: Failed password for admin from 192.0.2.98 port 62328 ssh2
+Dec 20 06:33:52 web01 sshd[20128]: Failed password for admin from 192.0.2.105 port 52748 ssh2</pre></details></div><div class='finding low'><h3><span class='badge'>low</span>7. Account &#x27;Administrator&#x27; was locked out</h3><p>&#x27;Administrator&#x27; was locked 1 time(s). Lockout means the defences worked, but someone was trying.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/' rel='noopener noreferrer'>T1110 Brute Force</a></dd><dt>When</dt><dd>2026-12-20 03:21:45 → 2026-12-20 03:21:45</dd><dt>Addresses</dt><dd>-</dd><dt>Accounts</dt><dd>Administrator</dd><dt>Recommended</dt><dd>Check the findings above for the attack that caused it. If it is an attack on a real person&#x27;s account, warn them about phishing.</dd></dl><details><summary>Evidence (1 events)</summary><pre>TimeCreated=2026-12-20T03:21:45,EventId=4740,TargetUserName=Administrator,IpAddress=-,LogonType=0</pre></details></div><div class='finding low'><h3><span class='badge'>low</span>8. Account &#x27;j.smith&#x27; was locked out</h3><p>&#x27;j.smith&#x27; was locked 1 time(s). Lockout means the defences worked, but someone was trying.</p><dl><dt>MITRE ATT&amp;CK</dt><dd><a href='https://attack.mitre.org/techniques/T1110/' rel='noopener noreferrer'>T1110 Brute Force</a></dd><dt>When</dt><dd>2026-12-20 19:05:53 → 2026-12-20 19:05:53</dd><dt>Addresses</dt><dd>198.51.100.200</dd><dt>Accounts</dt><dd>j.smith</dd><dt>Recommended</dt><dd>Check the findings above for the attack that caused it. If it is an attack on a real person&#x27;s account, warn them about phishing.</dd></dl><details><summary>Evidence (1 events)</summary><pre>2026-12-20 19:05:53,748 ACCOUNT_LOCKED user=&#x27;j.smith&#x27; ip=198.51.100.200</pre></details></div><h2>Top addresses by failed logins</h2><table><tr><th>IP address</th><th>Failed logins</th><th>Type</th></tr><tr><td>203.0.113.45</td><td>60</td><td>documentation/test</td></tr><tr><td>203.0.113.120</td><td>24</td><td>documentation/test</td></tr><tr><td>203.0.113.77</td><td>18</td><td>documentation/test</td></tr><tr><td>203.0.113.99</td><td>6</td><td>documentation/test</td></tr><tr><td>198.51.100.200</td><td>5</td><td>documentation/test</td></tr><tr><td>192.0.2.7</td><td>1</td><td>documentation/test</td></tr><tr><td>192.0.2.14</td><td>1</td><td>documentation/test</td></tr><tr><td>192.0.2.21</td><td>1</td><td>documentation/test</td></tr><tr><td>192.0.2.28</td><td>1</td><td>documentation/test</td></tr><tr><td>192.0.2.35</td><td>1</td><td>documentation/test</td></tr></table><h2>Most targeted accounts</h2><table><tr><th>Account</th><th>Failed logins</th></tr><tr><td>root</td><td>60</td></tr><tr><td>admin</td><td>16</td></tr><tr><td>deploy</td><td>7</td></tr><tr><td>j.smith</td><td>5</td></tr><tr><td>bob</td><td>4</td></tr><tr><td>carol</td><td>4</td></tr><tr><td>backup</td><td>3</td></tr><tr><td>alice</td><td>3</td></tr><tr><td>dave</td><td>3</td></tr><tr><td>erin</td><td>3</td></tr></table><p class='muted' style='margin-top:32px'>Severity: <b>critical</b> = an attacker may already have access · <b>high</b> = active attack · <b>medium</b> = suspicious · <b>low</b> = defences triggered.</p></div></body></html>

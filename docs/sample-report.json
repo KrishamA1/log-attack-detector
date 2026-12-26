@@ -1,0 +1,430 @@
+{
+  "generated": "2026-12-26T16:23:56",
+  "files": [
+    "samples\\linux_auth.log",
+    "samples\\mfa_portal_auth.log",
+    "samples\\windows_security.csv"
+  ],
+  "summary": {
+    "events": 159,
+    "failures": 133,
+    "successes": 24,
+    "first": "2026-12-20T02:14:06",
+    "last": "2026-12-20T22:47:42",
+    "findings": {
+      "critical": 2,
+      "high": 3,
+      "medium": 1,
+      "low": 2
+    }
+  },
+  "top_ips": [
+    {
+      "ip": "203.0.113.45",
+      "failures": 60,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "203.0.113.120",
+      "failures": 24,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "203.0.113.77",
+      "failures": 18,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "203.0.113.99",
+      "failures": 6,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "198.51.100.200",
+      "failures": 5,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "192.0.2.7",
+      "failures": 1,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "192.0.2.14",
+      "failures": 1,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "192.0.2.21",
+      "failures": 1,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "192.0.2.28",
+      "failures": 1,
+      "kind": "documentation/test"
+    },
+    {
+      "ip": "192.0.2.35",
+      "failures": 1,
+      "kind": "documentation/test"
+    }
+  ],
+  "top_users": [
+    {
+      "user": "root",
+      "failures": 60
+    },
+    {
+      "user": "admin",
+      "failures": 16
+    },
+    {
+      "user": "deploy",
+      "failures": 7
+    },
+    {
+      "user": "j.smith",
+      "failures": 5
+    },
+    {
+      "user": "bob",
+      "failures": 4
+    },
+    {
+      "user": "carol",
+      "failures": 4
+    },
+    {
+      "user": "backup",
+      "failures": 3
+    },
+    {
+      "user": "alice",
+      "failures": 3
+    },
+    {
+      "user": "dave",
+      "failures": 3
+    },
+    {
+      "user": "erin",
+      "failures": 3
+    }
+  ],
+  "findings": [
+    {
+      "rule": "mfa_guessing",
+      "title": "Password for 'j.smith' is probably known to an attacker",
+      "severity": "critical",
+      "mitre": {
+        "id": "T1110",
+        "name": "Brute Force (second factor)",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      },
+      "summary": "5 wrong MFA codes for 'j.smith' from 198.51.100.200 in under a minute. Reaching the code step means the password was correct.",
+      "recommendation": "Reset the password for 'j.smith' now. MFA stopped this attack, but the password is no longer secret.",
+      "start": "2026-12-20T19:05:15",
+      "end": "2026-12-20T19:05:53",
+      "event_count": 5,
+      "ips": [
+        "198.51.100.200"
+      ],
+      "users": [
+        "j.smith"
+      ],
+      "evidence": [
+        "2026-12-20 19:05:15  failure  user='j.smith' ip=198.51.100.200  [mfa-portal]",
+        "2026-12-20 19:05:23  failure  user='j.smith' ip=198.51.100.200  [mfa-portal]",
+        "2026-12-20 19:05:29  failure  user='j.smith' ip=198.51.100.200  [mfa-portal]",
+        "2026-12-20 19:05:43  failure  user='j.smith' ip=198.51.100.200  [mfa-portal]",
+        "2026-12-20 19:05:53  failure  user='j.smith' ip=198.51.100.200  [mfa-portal]"
+      ]
+    },
+    {
+      "rule": "success_after_failures",
+      "title": "Possible account compromise: 'deploy'",
+      "severity": "critical",
+      "mitre": {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/"
+      },
+      "summary": "'deploy' logged in successfully from 203.0.113.99 straight after 6 failed attempts in under a minute (from 203.0.113.99).",
+      "recommendation": "Confirm with the owner of 'deploy' that this login was really them. If not: reset the password, end their sessions and investigate what the account did.",
+      "start": "2026-12-20T22:47:06",
+      "end": "2026-12-20T22:47:42",
+      "event_count": 7,
+      "ips": [
+        "203.0.113.99"
+      ],
+      "users": [
+        "deploy"
+      ],
+      "evidence": [
+        "2026-12-20 22:47:06  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:15  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:19  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:25  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:29  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:36  failure  user='deploy' ip=203.0.113.99  [linux]",
+        "2026-12-20 22:47:42  success  user='deploy' ip=203.0.113.99  [linux]"
+      ]
+    },
+    {
+      "rule": "brute_force",
+      "title": "Brute-force attack on account 'root'",
+      "severity": "high",
+      "mitre": {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      },
+      "summary": "60 failed logins for 'root' from 203.0.113.45 in 5 minutes.",
+      "recommendation": "Block 203.0.113.45 at the firewall, check 'root' has a strong password and MFA, and consider rate limiting or fail2ban.",
+      "start": "2026-12-20T02:14:06",
+      "end": "2026-12-20T02:19:10",
+      "event_count": 60,
+      "ips": [
+        "203.0.113.45"
+      ],
+      "users": [
+        "root"
+      ],
+      "evidence": [
+        "2026-12-20 02:14:06  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:13  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:19  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:26  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:32  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:36  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:41  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:45  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:52  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:14:59  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:03  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:09  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:15  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:18  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:24  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:31  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:35  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:41  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:46  failure  user='root' ip=203.0.113.45  [linux]",
+        "2026-12-20 02:15:49  failure  user='root' ip=203.0.113.45  [linux]"
+      ]
+    },
+    {
+      "rule": "password_spray",
+      "title": "Password spraying from 203.0.113.120",
+      "severity": "high",
+      "mitre": {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      "summary": "203.0.113.120 tried 12 different accounts (24 attempts) in 11 minutes: Administrator, alice, backup, bob, carol, dave, erin, helpdesk and 4 more.",
+      "recommendation": "Block 203.0.113.120. Check whether any of these accounts logged in successfully afterwards, and make sure every account uses MFA.",
+      "start": "2026-12-20T03:10:15",
+      "end": "2026-12-20T03:21:15",
+      "event_count": 24,
+      "ips": [
+        "203.0.113.120"
+      ],
+      "users": [
+        "Administrator",
+        "alice",
+        "backup",
+        "bob",
+        "carol",
+        "dave",
+        "erin",
+        "helpdesk",
+        "itadmin",
+        "reception",
+        "scanner",
+        "sqlsvc"
+      ],
+      "evidence": [
+        "2026-12-20 03:10:15  failure  user='Administrator' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:10:43  failure  user='Administrator' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:11:16  failure  user='alice' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:11:35  failure  user='alice' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:12:01  failure  user='bob' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:12:29  failure  user='bob' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:12:56  failure  user='carol' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:13:23  failure  user='carol' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:13:45  failure  user='dave' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:14:24  failure  user='dave' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:14:52  failure  user='erin' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:15:28  failure  user='erin' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:15:50  failure  user='helpdesk' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:16:29  failure  user='helpdesk' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:16:48  failure  user='scanner' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:17:08  failure  user='scanner' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:17:40  failure  user='sqlsvc' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:17:55  failure  user='sqlsvc' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:18:31  failure  user='backup' ip=203.0.113.120  [windows]",
+        "2026-12-20 03:19:08  failure  user='backup' ip=203.0.113.120  [windows]"
+      ]
+    },
+    {
+      "rule": "password_spray",
+      "title": "Password spraying from 203.0.113.77",
+      "severity": "high",
+      "mitre": {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      "summary": "203.0.113.77 tried 18 different accounts (18 attempts) in 5 minutes: admin, alice, backup, bob, deploy, dev, ftp, git and 10 more.",
+      "recommendation": "Block 203.0.113.77. Check whether any of these accounts logged in successfully afterwards, and make sure every account uses MFA.",
+      "start": "2026-12-20T04:02:23",
+      "end": "2026-12-20T04:07:30",
+      "event_count": 18,
+      "ips": [
+        "203.0.113.77"
+      ],
+      "users": [
+        "admin",
+        "alice",
+        "backup",
+        "bob",
+        "deploy",
+        "dev",
+        "ftp",
+        "git",
+        "guest",
+        "jenkins",
+        "mysql",
+        "oracle",
+        "postgres",
+        "support",
+        "test",
+        "ubuntu",
+        "user",
+        "www-data"
+      ],
+      "evidence": [
+        "2026-12-20 04:02:23  failure  user='admin' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:02:42  failure  user='test' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:03:06  failure  user='oracle' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:03:30  failure  user='postgres' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:03:54  failure  user='ubuntu' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:04:12  failure  user='git' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:04:22  failure  user='jenkins' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:04:42  failure  user='deploy' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:04:57  failure  user='support' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:05:13  failure  user='guest' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:05:29  failure  user='ftp' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:05:43  failure  user='backup' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:06:01  failure  user='alice' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:06:24  failure  user='bob' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:06:35  failure  user='user' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:06:50  failure  user='dev' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:07:10  failure  user='www-data' ip=203.0.113.77  [linux]",
+        "2026-12-20 04:07:30  failure  user='mysql' ip=203.0.113.77  [linux]"
+      ]
+    },
+    {
+      "rule": "distributed_attack",
+      "title": "Distributed attack on account 'admin'",
+      "severity": "medium",
+      "mitre": {
+        "id": "T1110",
+        "name": "Brute Force",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      },
+      "summary": "15 different IP addresses failed to log in as 'admin' (15 attempts) in 4 minutes.",
+      "recommendation": "Blocking single IPs will not stop this. Protect 'admin' with MFA, consider disabling password logins for it (keys or SSO only), and review the source networks.",
+      "start": "2026-12-20T06:30:05",
+      "end": "2026-12-20T06:33:52",
+      "event_count": 15,
+      "ips": [
+        "192.0.2.105",
+        "192.0.2.14",
+        "192.0.2.21",
+        "192.0.2.28",
+        "192.0.2.35",
+        "192.0.2.42",
+        "192.0.2.49",
+        "192.0.2.56",
+        "192.0.2.63",
+        "192.0.2.7",
+        "192.0.2.70",
+        "192.0.2.77",
+        "192.0.2.84",
+        "192.0.2.91",
+        "192.0.2.98"
+      ],
+      "users": [
+        "admin"
+      ],
+      "evidence": [
+        "2026-12-20 06:30:05  failure  user='admin' ip=192.0.2.7  [linux]",
+        "2026-12-20 06:30:34  failure  user='admin' ip=192.0.2.14  [linux]",
+        "2026-12-20 06:30:39  failure  user='admin' ip=192.0.2.21  [linux]",
+        "2026-12-20 06:30:51  failure  user='admin' ip=192.0.2.28  [linux]",
+        "2026-12-20 06:30:59  failure  user='admin' ip=192.0.2.35  [linux]",
+        "2026-12-20 06:31:21  failure  user='admin' ip=192.0.2.42  [linux]",
+        "2026-12-20 06:31:37  failure  user='admin' ip=192.0.2.49  [linux]",
+        "2026-12-20 06:31:56  failure  user='admin' ip=192.0.2.56  [linux]",
+        "2026-12-20 06:32:21  failure  user='admin' ip=192.0.2.63  [linux]",
+        "2026-12-20 06:32:27  failure  user='admin' ip=192.0.2.70  [linux]",
+        "2026-12-20 06:32:51  failure  user='admin' ip=192.0.2.77  [linux]",
+        "2026-12-20 06:33:10  failure  user='admin' ip=192.0.2.84  [linux]",
+        "2026-12-20 06:33:18  failure  user='admin' ip=192.0.2.91  [linux]",
+        "2026-12-20 06:33:39  failure  user='admin' ip=192.0.2.98  [linux]",
+        "2026-12-20 06:33:52  failure  user='admin' ip=192.0.2.105  [linux]"
+      ]
+    },
+    {
+      "rule": "account_lockout",
+      "title": "Account 'Administrator' was locked out",
+      "severity": "low",
+      "mitre": {
+        "id": "T1110",
+        "name": "Brute Force",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      },
+      "summary": "'Administrator' was locked 1 time(s). Lockout means the defences worked, but someone was trying.",
+      "recommendation": "Check the findings above for the attack that caused it. If it is an attack on a real person's account, warn them about phishing.",
+      "start": "2026-12-20T03:21:45",
+      "end": "2026-12-20T03:21:45",
+      "event_count": 1,
+      "ips": [
+        "-"
+      ],
+      "users": [
+        "Administrator"
+      ],
+      "evidence": [
+        "2026-12-20 03:21:45  lockout  user='Administrator' ip=-  [windows]"
+      ]
+    },
+    {
+      "rule": "account_lockout",
+      "title": "Account 'j.smith' was locked out",
+      "severity": "low",
+      "mitre": {
+        "id": "T1110",
+        "name": "Brute Force",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      },
+      "summary": "'j.smith' was locked 1 time(s). Lockout means the defences worked, but someone was trying.",
+      "recommendation": "Check the findings above for the attack that caused it. If it is an attack on a real person's account, warn them about phishing.",
+      "start": "2026-12-20T19:05:53",
+      "end": "2026-12-20T19:05:53",
+      "event_count": 1,
+      "ips": [
+        "198.51.100.200"
+      ],
+      "users": [
+        "j.smith"
+      ],
+      "evidence": [
+        "2026-12-20 19:05:53  lockout  user='j.smith' ip=198.51.100.200  [mfa-portal]"
+      ]
+    }
+  ]
+}
