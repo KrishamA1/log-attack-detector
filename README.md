@@ -2,7 +2,7 @@
 
 **Reads login logs from Linux servers, Windows computers and web apps, and finds the attacks hiding in them: brute force, password spraying, botnets and, most importantly, attackers who actually got in.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-2e7d32) ![Tests](https://img.shields.io/badge/tests-27%20passing-2e7d32) ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-c62828)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-2e7d32) [![tests](https://github.com/KrishamA1/log-attack-detector/actions/workflows/tests.yml/badge.svg)](https://github.com/KrishamA1/log-attack-detector/actions/workflows/tests.yml) ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-c62828)
 
 ![HTML report](docs/report-screenshot.png)
 
