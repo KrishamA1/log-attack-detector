@@ -178,7 +178,7 @@ log-attack-detector/
 │   ├── generate_samples.py         Recreates the sample logs
 │   └── export_windows_logons.ps1   Exports your Windows logon events to CSV
 ├── docs/                 Example HTML and JSON reports, screenshot
-└── tests/                26 automated tests
+└── tests/                27 automated tests
 ```
 
 All IP addresses in the samples come from ranges **reserved for documentation** (RFC 5737), so they never point at a real person or company.
